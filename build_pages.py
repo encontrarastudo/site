@@ -671,9 +671,10 @@ def build_index():
     src = open(os.path.join(SRC, "index.html"), encoding="utf-8").read()
     dest = pick_destaques()
     dest_slugs = [a["slug"] for a in dest]
-    # Recomendados dinâmicos (exclui os que estão em destaque na hero)
+    # Recomendados dinâmicos: sempre lideram pelos artigos MAIS RECENTES
+    # (inclui os que estão no hero — o Gustavo quer os recentes aqui também).
     src = _re.sub(r'(<section class="section light" id="artigos">.*?<div class="grid">).*?(</div>\s*</div>\s*</section>)',
-                  lambda m: m.group(1) + "\n" + home_recomendados(exclude=dest_slugs) + "\n    " + m.group(2),
+                  lambda m: m.group(1) + "\n" + home_recomendados() + "\n    " + m.group(2),
                   src, count=1, flags=_re.S)
     # Hero slideshow: tela da marca alternando com os artigos em destaque
     src = src.replace("<!--HERO_SLIDES-->", hero_slides(dest), 1)
